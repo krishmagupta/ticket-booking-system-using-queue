@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 5
+
+char queue[MAX][50];
+int front = -1, rear = -1;
+
+void enqueue() {
+    char name[50];
+    if (rear == MAX - 1) {
+        printf("Queue Full!\n");
+        return;
+    }
+    printf("Enter Name: ");
+    scanf("%s", name);
+
+    if (front == -1) front = 0;
+    rear++;
+    strcpy(queue[rear], name);
+
+    printf("Customer Added: %s\n", name);
+}
+
+void dequeue() {
+    if (front == -1 || front > rear) {
+        printf("Queue Empty!\n");
+        return;
+    }
+    printf("Ticket Booked for: %s\n", queue[front]);
+    front++;
+}
+
+void display() {
+    if (front == -1 || front > rear) {
+        printf("Queue Empty!\n");
+        return;
+    }
+    printf("Waiting Customers:\n");
+    for (int i = front; i <= rear; i++) {
+        printf("%s\n", queue[i]);
+    }
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n1.Add Customer\n2.Book Ticket\n3.Display\n4.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: enqueue(); break;
+            case 2: dequeue(); break;
+            case 3: display(); break;
+            case 4: return 0;
+            default: printf("Invalid Choice!\n");
+        }
+    }
+}
